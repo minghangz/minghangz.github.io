@@ -1,0 +1,1795 @@
+<!DOCTYPE html><html lang="en-us" >
+
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.3.0 for Hugo" />
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Minghang Zheng" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Any-Moment Temporal Grounding asks when and how often an event occurs. AnyMoment covers absent and recurring events, and EGO learns to localize each occurrence." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://minghangz.github.io/publication/amtg/" />
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+
+  <link rel="stylesheet" href="/css/vendor-bundle.min.f1ecf783c14edc00c9320c205831ad8e.css" media="print" onload="this.media='all'">
+
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha512-W0xM4mr6dEP9nREo7Z9z+9X70wytKvMGeDsj7ps2+xg5QPrEBXC8tAW1IFnzjR6eoJ90JmCnFzerQJTLzIEHjA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.1/build/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.1/build/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.min.css" integrity="" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.a0b41be6fa225a8df7a248b87e796d29.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/manifest.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hub259b9e287cb654bd255d2333b0dd2cd_21941_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hub259b9e287cb654bd255d2333b0dd2cd_21941_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://minghangz.github.io/publication/amtg/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+
+  
+  
+    
+    
+  
+  <meta property="twitter:card" content="summary_large_image" />
+  
+  <meta property="og:site_name" content="Minghang Zheng&#39;s homepage" />
+  <meta property="og:url" content="https://minghangz.github.io/publication/amtg/" />
+  <meta property="og:title" content="Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model | Minghang Zheng&#39;s homepage" />
+  <meta property="og:description" content="Any-Moment Temporal Grounding asks when and how often an event occurs. AnyMoment covers absent and recurring events, and EGO learns to localize each occurrence." /><meta property="og:image" content="https://minghangz.github.io/publication/amtg/featured.png" />
+    <meta property="twitter:image" content="https://minghangz.github.io/publication/amtg/featured.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-22T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2027-01-01T00:00:00&#43;00:00">
+  
+
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://minghangz.github.io/publication/amtg/"
+  },
+  "headline": "Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model",
+  
+  "image": [
+    "https://minghangz.github.io/publication/amtg/featured.png"
+  ],
+  
+  "datePublished": "2026-12-22T00:00:00Z",
+  "dateModified": "2027-01-01T00:00:00Z",
+  
+  "author": {
+    "@type": "Person",
+    "name": "Minghang Zheng"
+  },
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "Minghang Zheng's homepage",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://minghangz.github.io/media/icon_hub259b9e287cb654bd255d2333b0dd2cd_21941_192x192_fill_lanczos_center_3.png"
+    }
+  },
+  "description": "Any-Moment Temporal Grounding asks when and how often an event occurs. AnyMoment covers absent and recurring events, and EGO learns to localize each occurrence."
+}
+</script>
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+  <title>Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model | Minghang Zheng&#39;s homepage</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="74f997771a1ca6d75fc235b2958d0447" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.2da3b1fa37e894630bf6de39b1b694b3.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Minghang Zheng&#39;s homepage</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Minghang Zheng&#39;s homepage</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#about"><span>Home</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#contact"><span>Contact</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://github.com/minghangz" data-toggle="tooltip" data-placement="bottom" title="Follow me on Github" target="_blank" rel="noopener" aria-label="Follow me on Github">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+
+
+
+<div class="pub">
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+<div class="article-container pt-3">
+  <h1>Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model</h1>
+
+  
+
+  
+
+
+<div class="article-metadata">
+
+  
+  
+    
+    
+    <div class=authors>
+      
+
+  <span class="author-highlighted">
+      <a href="https://minghangz.github.io/" target="_blank" rel="noopener noreferrer">Minghang Zheng</a></span>, <span >
+      Jingli Wei</span>, <span >
+      Hong-Yi Yang</span>, <span >
+      Hong Gao</span>, <span >
+      Yutong Xu</span>, <span >
+      <a href="https://mipl.pku.edu.cn/pengyuxin/" target="_blank" rel="noopener noreferrer">Yuxin Peng</a></span>, <span >
+      <a href="https://www.csyangliu.com/" target="_blank" rel="noopener noreferrer">Yang Liu</a></span>
+    </div>
+    
+  
+  
+  
+
+  
+
+  
+  <span class="middot-divider"></span>
+  <span class="pub-publication">
+    International Conference on Learning Representations
+    <b>ICLR 2027</b>
+  </span>
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+</div>
+  
+
+
+
+
+<div class="btn-links mb-3">
+  
+  
+
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+<a class="btn btn-outline-primary btn-page-header" href="https://openreview.net/pdf?id=S8IQya30jR" target="_blank" rel="noopener">
+  PDF
+</a>
+
+
+
+<a href="#" class="btn btn-outline-primary btn-page-header js-cite-modal"
+        data-filename="/publication/amtg/cite.bib">
+  Cite
+</a>
+
+
+  
+  
+    
+  
+<a class="btn btn-outline-primary btn-page-header" href="https://github.com/oceanflowlab/AMTG" target="_blank" rel="noopener">
+  Code
+</a>
+
+
+  
+  
+    
+  
+<a class="btn btn-outline-primary btn-page-header" href="https://huggingface.co/datasets/zhengmh/AnyMoment" target="_blank" rel="noopener">
+  Dataset
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header" href="https://huggingface.co/collections/zhengmh/amtg" target="_blank" rel="noopener">
+    Model</a>
+
+</div>
+
+
+</div>
+
+
+<div class="article-header article-container featured-image-wrapper mt-4 mb-4" style="max-width: 960px; max-height: 414px;">
+  <div style="position: relative">
+    <img src="/publication/amtg/featured_hu0f36fccf563ba522ff4dae27950c49f7_804611_960x2500_fit_q75_h2_lanczos_3.webp" width="960" height="414" alt="The man drinks water twice. A query about the man matches both intervals, while a query about a woman drinking water has no match." class="featured-image">
+    
+  </div>
+</div>
+
+
+  <div class="article-container">
+
+    
+    <h3>Abstract</h3>
+    <p class="pub-abstract">Video Temporal Grounding (VTG) aims to localize video segments matching a text query. Conventional VTG methods assume that each query corresponds to exactly one segment, an assumption violated in real-world scenarios where events may occur zero, once, or multiple times. We address this gap by formalizing Any-Moment Temporal Grounding (AMTG), which requires models to predict an arbitrary number of temporal segments, including none. To facilitate research on AMTG, we construct AnyMoment dataset, which includes queries with zero, single, and multiple ground-truth segments. Recently, reinforcement learning (RL) has emerged as an effective paradigm for optimizing multimodal large language models (MLLMs) for VTG. However, AMTG poses two additional challenges: recognizing distinct occurrences of the queried event from complex video content, and providing fine-grained learning signals for individual event predictions, as conventional sequence-level RL objectives assign a single advantage to the entire response and may therefore penalize correct predictions together with incorrect ones. To address these challenges, we propose Event-wise Grounding Optimization (EGO), an RL-based framework for AMTG. First, EGO employs a bivariate difficulty-aware sampling strategy that jointly characterizes the difficulty of recognizing event occurrences and locating their temporal extents, enabling RL to focus on samples that are challenging yet learnable. Second, we propose an occurrence-aware chain-of-thought reasoning strategy that identifies fine-grained descriptions of individual event occurrences and transforms them into discriminative subqueries, facilitating the localization of multiple similar or closely related events. Third, we introduce fine-grained event-level credit assignment, which computes event-specific advantages within each rollout group and assigns them to the corresponding output tokens, explicitly reinforcing correct event predictions while penalizing erroneous ones. Experiments show that EGO achieves state-of-the-art performance on AnyMoment and public multi-segment VTG benchmarks, demonstrating its effectiveness across diverse temporal grounding scenarios.</p>
+    
+
+    
+
+    
+
+    <div class="article-style"><style>
+.amtg-modules, .amtg-table-panel, .amtg-gallery {
+  --surface: #fff;
+  --panel: #f7f9fb;
+  --line: #dfe5eb;
+  --ink: #202a38;
+  --muted: #526174;
+  --ours-bg: #e7f7f3;
+  --ours-ink: #166657;
+  color: var(--ink);
+}
+.dark .amtg-modules, .dark .amtg-table-panel, .dark .amtg-gallery {
+  --surface: #232b37;
+  --panel: #2a3442;
+  --line: #465363;
+  --ink: #eef2f7;
+  --muted: #c1ccd8;
+  --ours-bg: #224440;
+  --ours-ink: #a8e5d5;
+}
+.amtg-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.amtg-table-panel {
+  max-width: 880px;
+  margin: 1.3rem auto;
+  padding: clamp(8px, 2vw, 20px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.amtg-table-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(25, 40, 57, .08);
+}
+.article-style .amtg-table {
+  display: table;
+  width: 100%;
+  min-width: 490px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+}
+.article-style .amtg-results { min-width: 650px; }
+.amtg-table caption {
+  caption-side: top;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: .94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.article-style .amtg-table th, .article-style .amtg-table td {
+  padding: .57rem .45rem;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.amtg-table tbody tr { background: var(--surface); }
+.amtg-table tbody tr:nth-child(even) { background: var(--panel); }
+.article-style .amtg-table thead th {
+  background: #202c3d;
+  color: white;
+  border-color: #47586d;
+  font-weight: 600;
+}
+.article-style .amtg-results thead th {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--line);
+}
+.article-style .amtg-results thead tr:nth-child(2) th { color: var(--muted); }
+.article-style .amtg-results .amtg-reference > * {
+  color: #737373;
+  font-weight: 400;
+}
+.dark .article-style .amtg-results .amtg-reference > * { color: #adadad; }
+.amtg-results colgroup + colgroup { border-left: 1px solid var(--line); }
+.article-style .amtg-table tbody tr.amtg-ours {
+  color: var(--ours-ink);
+  background: var(--ours-bg);
+}
+.amtg-table tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 600px) {
+  .article-style .amtg-table {
+    min-width: 290px;
+    table-layout: fixed;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .article-style .amtg-results { min-width: 312px; }
+  .article-style .amtg-table th, .article-style .amtg-table td {
+    padding: .48rem 2px;
+    white-space: normal;
+  }
+  .amtg-table thead tr:first-child th:first-child { width: 29%; }
+  .amtg-results colgroup:first-of-type col,
+  .amtg-results thead tr:first-child th:first-child { width: 25%; }
+  .article-style .amtg-results thead tr:nth-child(2) th {
+    padding-inline: 0;
+    font-size: clamp(11px, 2.9vw, 14px);
+  }
+}
+.amtg-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 18px;
+  margin: 1.4rem auto;
+}
+.amtg-module {
+  border: 1px solid var(--line);
+  border-top: 5px solid #3182ce;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(25, 40, 57, .07);
+  padding: 22px 20px;
+}
+.amtg-module:nth-child(2) { border-top-color: #dd762e; }
+.amtg-module:nth-child(3) { border-top-color: #319574; }
+.amtg-module h3, .amtg-module h4 { margin: 0 0 .7rem; color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+.amtg-module p { margin: 0; color: var(--muted); line-height: 1.6; font-size: .92rem; }
+.amtg-module strong { color: var(--ink); }
+.amtg-motivation { margin: .7rem auto 1.5rem; }
+.amtg-motivation .amtg-module {
+  border-top: 1px solid var(--line);
+  border-left: 4px solid #8596a4;
+  padding: 16px 18px;
+  box-shadow: none;
+}
+.amtg-motivation .amtg-solution { border-left-color: #319574; }
+
+/* The video, case counter, query box, and model rows follow the OmniVTG gallery. */
+.amtg-gallery { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.amtg-gallery h3 { margin: 1.5rem 0 .65rem; font-size: 1.17rem; }
+.amtg-carousel {
+  margin: 0 0 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .13);
+}
+.amtg-player { position: relative; background: #000; aspect-ratio: 16 / 9; }
+.article-style .amtg-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+}
+.amtg-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  background: rgba(20, 30, 40, .55);
+  backdrop-filter: blur(6px);
+  color: white;
+  cursor: pointer;
+}
+.amtg-arrow[data-step="-1"] { left: 14px; }
+.amtg-arrow[data-step="1"] { right: 14px; }
+@media (hover: hover) {
+  .amtg-arrow { opacity: 0; transition: opacity .16s; }
+  .amtg-player:hover .amtg-arrow, .amtg-carousel:focus-within .amtg-arrow { opacity: 1; }
+}
+.amtg-info { padding: clamp(14px, 2.5vw, 24px); }
+.amtg-counter, .amtg-query { background: var(--panel); }
+.amtg-counter { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: .78rem; color: var(--muted); }
+.amtg-query, .amtg-model { margin-top: 12px; padding: 14px 16px; border-radius: 12px; }
+.amtg-query { font-size: .98rem; line-height: 1.5; }
+.amtg-query > strong { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.amtg-model {
+  --signal: #718397;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: .85rem;
+}
+.amtg-truth { --signal: #2a9456; background: rgba(52,199,89,.05); border-color: rgba(52,169,89,.3); }
+.amtg-ego { --signal: #287ada; background: rgba(0,122,255,.05); border-color: rgba(0,122,255,.25); }
+.amtg-thought, .amtg-empty { margin: .5rem 0 0; color: var(--muted); }
+.amtg-thought { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; }
+.amtg-track {
+  position: relative;
+  height: 28px;
+  margin: .45rem 0 .15rem;
+}
+.amtg-track::before, .amtg-bar::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+.amtg-bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.amtg-bar::after {
+  background: var(--signal);
+  border-inline: 1px solid var(--surface);
+}
+.amtg-bar:hover::after, .amtg-bar[aria-current]::after { inset-block: 4px; }
+.amtg-bar:focus-visible { z-index: 1; outline: 2px solid var(--ink); }
+.amtg-times { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.amtg-baselines { margin-top: .8rem; }
+.amtg-baselines summary { font-size: .85rem; font-weight: 600; cursor: pointer; }
+</style>
+<hr>
+<h2 id="-motivation">💡 Motivation</h2>
+<h3 id="how-many-times-does-the-event-occur">How many times does the event occur?</h3>
+<div class="amtg-modules amtg-motivation">
+  <div class="amtg-module">
+    <h4>Existing task · The single-event assumption</h4>
+    <p>Conventional video temporal grounding assumes the target event occurs <strong>exactly once</strong>. Users cannot know in advance <strong>whether it occurs</strong> or <strong>how often</strong>.</p>
+  </div>
+  <div class="amtg-module amtg-solution">
+    <h4>Our proposed task · Any-Moment Temporal Grounding (AMTG)</h4>
+    <p>The model must localize <strong>every occurrence</strong> of the queried event. It returns all matching time intervals, or <strong>an empty set</strong> if the event is absent.</p>
+  </div>
+</div>
+<h3 id="why-does-conventional-reinforcement-learning-struggle-with-amtg">Why does conventional reinforcement learning struggle with AMTG?</h3>
+<p>An AMTG model can locate some events accurately and misplace others in the same rollout. Conventional sequence-level reinforcement learning assigns <strong>a shared advantage to every prediction in that rollout</strong>, so the predictions are reinforced or penalized together. In the figure below, this rewards the poorly localized <strong>P1</strong> in a high-scoring rollout and penalizes the accurate <strong>P3</strong> in a low-scoring rollout.</p>
+<figure class="amtg-figure">
+  <img src="/uploads/AMTG/teaser-c.png" width="1980" height="523" loading="lazy" data-zoomable alt="Two rollouts of the same video. A shared advantage rewards an inaccurate P1 and penalizes an accurate P3. Event-specific advantages reverse those signals.">
+</figure>
+<h3 id="our-contributions">Our contributions</h3>
+<div class="amtg-modules amtg-motivation">
+  <div class="amtg-module amtg-solution">
+    <h4>AnyMoment · Dataset</h4>
+    <p><strong>58.1K queries</strong> cover absent, single, and recurring events. They test whether a model can both <strong>find every occurrence</strong> and <strong>reject an absent event</strong>.</p>
+  </div>
+  <div class="amtg-module amtg-solution">
+    <h4>EGO · Event-wise Grounding Optimization</h4>
+    <p>EGO trains a model to <strong>reason about each occurrence</strong> and assigns <strong>credit to each predicted interval</strong> according to its localization quality.</p>
+  </div>
+</div>
+<hr>
+<h2 id="-the-anymoment-dataset">🗂️ The AnyMoment Dataset</h2>
+<p>AnyMoment draws on <strong>HACS</strong> for repeated human actions and <strong>InternVid</strong> for open-domain footage. Of its <strong>58.1K queries</strong>, 26.0K describe absent events. Together with single- and multi-event queries, these examples let us evaluate both rejection and localization on the same benchmark. The manually inspected test set contains 3,200 HACS queries and 3,000 InternVid queries, with no videos shared between training and testing.</p>
+<div class="amtg-table-panel">
+  <div class="amtg-table-scroll" tabindex="0" role="region" aria-labelledby="amtg-dataset-caption">
+    <table class="amtg-table">
+      <caption id="amtg-dataset-caption">Table 1. Queries grouped by the number of matching moments</caption>
+      <thead><tr><th scope="col">Dataset</th><th scope="col">Domain</th><th scope="col">Zero</th><th scope="col">Single</th><th scope="col">Multiple</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ANet-Captions</th><td>Activity</td><td>0</td><td>72.0K</td><td>0</td></tr>
+        <tr><th scope="row">Charades-STA</th><td>Activity</td><td>0</td><td>16.1K</td><td>0</td></tr>
+        <tr><th scope="row">TACoS</th><td>Cooking</td><td>0</td><td>18.2K</td><td>0</td></tr>
+        <tr><th scope="row">DiDeMo</th><td>Open</td><td>0</td><td>41.2K</td><td>0</td></tr>
+        <tr><th scope="row">QVHighlights</th><td>Vlog/News</td><td>0</td><td>5.8K</td><td>2.9K</td></tr>
+        <tr><th scope="row">QV-M2</th><td>Vlog/News</td><td>0</td><td>0.74K</td><td>1.47K</td></tr>
+        <tr><th scope="row">OMTG</th><td>Open</td><td>0</td><td>1.37K</td><td>54.82K</td></tr>
+        <tr class="amtg-ours"><th scope="row">AnyMoment (Ours)</th><td>Open</td><td><strong>26.0K</strong></td><td>7.5K</td><td>24.6K</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<hr>
+<h2 id="-method-overview">🛠️ Method Overview</h2>
+<figure class="amtg-figure">
+  <img src="/uploads/AMTG/method.png" width="1442" height="747" loading="lazy" data-zoomable alt="EGO training pipeline. Difficulty-aware sampling partitions the data for supervised fine-tuning and reinforcement learning. Occurrence-aware reasoning supplies subqueries, and event-level advantages update the model.">
+</figure>
+<div class="amtg-modules">
+  <div class="amtg-module">
+    <h3>Bivariate Difficulty-Aware Sampling</h3>
+    <p>We measure two difficulties separately: <strong>counting occurrences</strong> and <strong>locating their boundaries</strong>. Moderately difficult examples go to reinforcement learning. The remaining examples support supervised fine-tuning.</p>
+  </div>
+  <div class="amtg-module">
+    <h3>Occurrence-Aware Chain-of-Thought Reasoning</h3>
+    <p>EGO breaks <strong>one multi-event query</strong> into <strong>simpler single-event grounding problems</strong>. It describes what distinguishes each occurrence, then uses that description to locate one interval in the video.</p>
+  </div>
+  <div class="amtg-module">
+    <h3>Fine-Grained Event-Level Credit Assignment</h3>
+    <p>Across rollouts, predictions for the same annotated event form a <strong>local group</strong>. Within each group, EGO computes a <strong>separate advantage for each prediction</strong>, so it can reinforce a correct interval and penalize an incorrect one in the same rollout.</p>
+  </div>
+</div>
+<hr>
+<h2 id="-key-results">📊 Key Results</h2>
+<p><strong>mIoU</strong> measures how closely the predicted intervals overlap the annotated moments. <strong>F1@0.7</strong> measures how precisely and completely the model retrieves matching occurrences under a strict temporal overlap criterion. <strong>RejF1</strong> measures how reliably the model identifies queries with no matching moment.</p>
+<p>Gray rows show frontier models for reference. <strong>Bold</strong> marks the best score among the four temporal grounding models.</p>
+<div class="amtg-table-panel">
+  <div class="amtg-table-scroll" tabindex="0" role="region" aria-labelledby="amtg-results-caption">
+    <table class="amtg-table amtg-results">
+      <caption id="amtg-results-caption">Table 2. Localization and rejection on the AnyMoment test sets (%)</caption>
+      <colgroup><col></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
+      <thead>
+        <tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">AnyMoment-HACS</th><th colspan="3" scope="colgroup">AnyMoment-InternVid</th></tr>
+        <tr><th scope="col">mIoU</th><th scope="col">F1@0.7</th><th scope="col">RejF1</th><th scope="col">mIoU</th><th scope="col">F1@0.7</th><th scope="col">RejF1</th></tr>
+      </thead>
+      <tbody>
+        <tr class="amtg-reference"><th scope="row">GPT-6.1-sol</th><td>34.4</td><td>24.9</td><td>83.8</td><td>54.2</td><td>48.0</td><td>95.8</td></tr>
+        <tr class="amtg-reference"><th scope="row">Gemini-3.1-pro</th><td>36.2</td><td>26.2</td><td>78.3</td><td>55.9</td><td>49.2</td><td>92.0</td></tr>
+        <tr><th scope="row">TimeLens-8B</th><td>20.8</td><td>16.1</td><td>0.0</td><td>33.3</td><td>21.1</td><td>0.0</td></tr>
+        <tr><th scope="row">TimeLens2-8B</th><td>24.0</td><td>18.1</td><td>0.0</td><td>36.7</td><td>23.0</td><td>0.0</td></tr>
+        <tr><th scope="row">MUSEG-7B</th><td>33.6</td><td>23.2</td><td>0.0</td><td>40.2</td><td>24.9</td><td>0.7</td></tr>
+        <tr class="amtg-ours"><th scope="row">EGO-8B (Ours)</th><td><strong>43.3</strong></td><td><strong>35.0</strong></td><td><strong>75.0</strong></td><td><strong>56.4</strong></td><td><strong>52.7</strong></td><td><strong>93.5</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<hr>
+<h2 id="-qualitative-results">🔎 Qualitative Results</h2>
+<p>Click a colored segment to play that interval. Playback pauses at its end. Use the arrows on the video to browse cases, or expand the baselines to compare predictions.</p>
+<div class="amtg-gallery">
+  <section data-dataset="AnyMoment-HACS"><h3>AnyMoment-HACS</h3></section>
+  <section data-dataset="AnyMoment-InternVid"><h3>AnyMoment-InternVid</h3></section>
+  <section data-dataset="QV-M2"><h3>QV-M2</h3></section>
+  <template id="amtg-carousel">
+    <article class="amtg-carousel" tabindex="0">
+      <div class="amtg-player">
+        <video controls playsinline preload="metadata"></video>
+        <button type="button" class="amtg-arrow" data-step="-1" aria-label="Previous case">❮</button>
+        <button type="button" class="amtg-arrow" data-step="1" aria-label="Next case">❯</button>
+      </div>
+      <div class="amtg-info">
+        <span class="amtg-counter" aria-live="polite"></span>
+        <div class="amtg-query"><strong>Query</strong><div></div></div>
+        <div class="amtg-main-rows"></div>
+        <details class="amtg-baselines"><summary>Compare four baselines</summary><div></div></details>
+      </div>
+    </article>
+  </template>
+  <noscript>Enable JavaScript to browse the ten annotated examples.</noscript>
+</div>
+<script type="application/json" id="amtg-cases">
+{
+  "AnyMoment-HACS": [
+    {
+      "query": "People are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice.",
+      "video": "-lpY2f3Y5gI.mp4",
+      "duration": 174.92,
+      "gt": [[12.64, 71.11], [104.58, 145.99]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[10.6, 91.5]],
+          "reasoning": "The event \"People are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice.\" occurs from 10.60 to 91.50 seconds."
+        },
+        "TimeLens-8B": {
+          "pred": [[11.0, 67.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[12.0, 91.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[12.0, 34.8], [35.6, 90.7], [100.8, 150.8]],
+          "reasoning": "The action happens in 12.00 - 34.80 seconds, 35.60 - 90.70 seconds, and 100.80 - 150.80 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[12.32, 77.22], [104.12, 145.72]],
+          "reasoning": "I need to localize the moments relevant to People are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice. The corresponding segments are as follows. Two people are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice, with one person wearing a blue and orange beanie. This occurs from 12.32 to 77.22 seconds. A single person is ice fishing by holding a small fishing rod over a circular hole cut into the snow-covered ice. This occurs from 104.12 to 145.72 seconds."
+        }
+      }
+    },
+    {
+      "query": "A person polishes the toe of a black boot by rubbing it with a small white cloth in circular motions.",
+      "video": "2tMXRHItRNI.mp4",
+      "duration": 163.5,
+      "gt": [[58.99, 68.2], [85.5, 91.58], [100.57, 126.52]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[56.98, 126.88]],
+          "reasoning": "The event \"A person polishes the toe of a black boot by rubbing it with a small white cloth in circular motions.\" occurs between 56.98 and 126.88 seconds."
+        },
+        "TimeLens-8B": {
+          "pred": [[84.0, 89.0], [100.0, 105.0], [116.0, 120.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[58.0, 126.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[56.0, 128.9]],
+          "reasoning": "The given query happens in 56.0 - 128.9 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[58.73, 70.42], [85.82, 91.92], [100.82, 126.42]],
+          "reasoning": "I need to localize the moments relevant to A person polishes the toe of a black boot by rubbing it with a small white cloth in circular motions. The corresponding segments are as follows. A person polishes the toe of a black boot for the first time by rubbing it with a small white cloth in circular motions. This occurs from 58.73 to 70.42 seconds. A person polishes the toe of a black boot for the second time by rubbing it with a small white cloth in circular motions. This occurs from 85.82 to 91.92 seconds. A person polishes the toe of a black boot for the third time by rubbing it with a small white cloth in circular motions. This occurs from 100.82 to 126.42 seconds."
+        }
+      }
+    },
+    {
+      "query": "A person wearing a black shirt and bright orange pants rides a bicycle across a paved parking lot.",
+      "video": "07kkrW-7nyc.mp4",
+      "duration": 187.75,
+      "gt": [],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[0.0, 16.98]],
+          "reasoning": "The event \"A person wearing a black shirt and bright orange pants rides a bicycle across a paved parking lot.\" occurs at the beginning of the video."
+        },
+        "TimeLens-8B": {
+          "pred": [[0.0, 12.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[63.0, 180.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[26.0, 51.8]],
+          "reasoning": "The given query happens in 26.00 - 51.80 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [],
+          "reasoning": "The video does not show a person wearing a black shirt and bright orange pants riding a bicycle across a paved parking lot, because the video shows the person riding a longboard, not a bicycle."
+        }
+      }
+    }
+  ],
+  "AnyMoment-InternVid": [
+    {
+      "query": "The fishing rods are set up on the bank of the water.",
+      "video": "0fGNWaPOaCs.mp4",
+      "duration": 67.5,
+      "gt": [[10.5, 23.0], [31.0, 35.899], [61.0, 67.5]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[9.6, 20.0]],
+          "reasoning": "The event \"The fishing rods are set up on the bank of the water.\" occurs between 9.60 and 20.00 seconds in the video."
+        },
+        "TimeLens-8B": {
+          "pred": [[29.0, 34.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[9.0, 34.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[10.2, 20.8], [29.3, 33.4], [56.0, 63.7]],
+          "reasoning": "The action happens in 10.20 - 20.80 seconds, 29.30 - 33.40 seconds, and 56.00 - 63.70 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[9.83, 14.73], [30.93, 35.73], [60.83, 66.83]],
+          "reasoning": "I need to localize the moments relevant to The fishing rods are set up on the bank of the water. The corresponding segments are as follows. The fishing rods are set up on the grassy bank of the water. This occurs from 9.83 to 14.73 seconds. The fishing rods are set up on the sandy bank of the water. This occurs from 30.93 to 35.73 seconds. The fishing rods are set up on the bank of the water with reeds in the background. This occurs from 60.83 to 66.83 seconds."
+        }
+      }
+    },
+    {
+      "query": "The man is taken down by his opponent.",
+      "video": "DdBTnVm0KrY.mp4",
+      "duration": 28.5,
+      "gt": [[5.745, 9.616], [10.453, 13.223], [14.294, 16.73], [25.562, 27.865]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[6.0, 11.0]],
+          "reasoning": "The event 'The man is taken down by his opponent.' occurs between 6.00 and 11.00 seconds."
+        },
+        "TimeLens-8B": {
+          "pred": [[0.0, 1.0], [5.0, 8.0], [10.0, 12.0], [14.0, 16.0], [17.0, 20.0], [25.0, 27.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[0.0, 8.0], [10.0, 16.0], [18.0, 27.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[4.0, 9.1], [12.3, 26.5]],
+          "reasoning": "The action happens in 4.00 - 9.10 seconds and 12.30 - 26.50 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[5.83, 9.13], [11.73, 13.23], [15.13, 17.23], [25.83, 28.13]],
+          "reasoning": "I need to localize the moments relevant to The man is taken down by his opponent. The corresponding segments are as follows. The man is taken down by his opponent after being lifted. This occurs from 5.83 to 9.13 seconds. The man is taken down by his opponent after a kick. This occurs from 11.73 to 13.23 seconds. The man is taken down by his opponent after a leg sweep. This occurs from 15.13 to 17.23 seconds. The man is taken down by his opponent after a takedown. This occurs from 25.83 to 28.13 seconds."
+        }
+      }
+    },
+    {
+      "query": "A group of illuminated tiger lanterns is on display at night.",
+      "video": "0BukrksCvaQ.mp4",
+      "duration": 64.5,
+      "gt": [],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[6.92, 13.56]],
+          "reasoning": "The event \"A group of illuminated tiger lanterns is on display at night.\" occurs between 6.92 and 13.56 seconds in the video."
+        },
+        "TimeLens-8B": {
+          "pred": [[15.0, 19.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[15.0, 19.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[14.6, 19.2]],
+          "reasoning": "The action happens in 14.60 - 19.20 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [],
+          "reasoning": "The video segment does not contain the Query: A group of illuminated tiger lanterns is on display at night., because the target segments show illuminated deer lanterns, not tiger lanterns."
+        }
+      }
+    }
+  ],
+  "QV-M2": [
+    {
+      "query": "A woman wearing a denim jacket and a mask walks towards the camera.",
+      "video": "0kAcEdn-C1M_210.0_360.0.mp4",
+      "duration": 151.0,
+      "gt": [[42.0, 64.0], [86.0, 100.0]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[43.67, 60.98]],
+          "reasoning": "The event 'A woman wearing a denim jacket and a mask walks towards the camera.' occurs between 43.67 and 60.98 seconds."
+        },
+        "TimeLens-8B": {
+          "pred": [[42.0, 52.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[43.0, 62.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[43.8, 62.7]],
+          "reasoning": "The given query happens in 43.80 - 62.70 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[43.23, 62.42], [88.13, 100.43]],
+          "reasoning": "I need to localize the moments relevant to A woman wearing a denim jacket and a mask walks towards the camera. The corresponding segments are as follows. A woman wearing a denim jacket and a mask walks towards the camera in a store aisle. This occurs from 43.23 to 62.42 seconds. A woman wearing a denim jacket and a mask walks towards the camera in a bright corridor. This occurs from 88.13 to 100.43 seconds."
+        }
+      }
+    },
+    {
+      "query": "A woman with curly hair wearing a white top is speaking.",
+      "video": "3LSElHQKRho_510.0_660.0.mp4",
+      "duration": 151.0,
+      "gt": [[4.0, 14.0], [30.0, 34.0], [42.0, 48.0], [52.0, 60.0], [96.0, 100.0], [108.0, 112.0], [118.0, 128.0], [142.0, 150.0]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[0.0, 13.6]],
+          "reasoning": "The event 'A woman with curly hair wearing a white top is speaking.' occurs between 0.00 and 13.60 seconds."
+        },
+        "TimeLens-8B": {
+          "pred": [[3.0, 14.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[4.0, 13.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[2.6, 13.8], [25.9, 47.0], [50.0, 68.0], [95.0, 149.0]],
+          "reasoning": "The given query happens in 2.60 - 13.80 seconds, 25.90 - 47.00 seconds, 50.00 - 68.00 seconds, and 95.00 - 149.00 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[4.13, 14.73], [26.22, 39.52], [52.82, 64.22], [96.12, 100.82], [108.22, 117.72], [145.42, 150.12]],
+          "reasoning": "I need to localize the moments relevant to A woman with curly hair wearing a white top is speaking. The corresponding segments are as follows. A woman with curly hair wearing a white top is speaking while standing next to a stone well. This occurs from 4.13 to 14.73 seconds. A woman with curly hair wearing a white top is speaking while standing next to a man under a yellow pavilion. This occurs from 26.22 to 39.52 seconds. A woman with curly hair wearing a white top is speaking while sitting in the passenger seat of a golf cart. This occurs from 52.82 to 64.22 seconds. A woman with curly hair wearing a white top is speaking while standing next to a thatched hut. This occurs from 96.12 to 100.82 seconds. A woman with curly hair wearing a white top is speaking while standing next to a man near a bamboo wall. This occurs from 108.22 to 117.72 seconds. A woman with curly hair wearing a white top is speaking while standing next to a man near a pile of sticks. This occurs from 145.42 to 150.12 seconds."
+        }
+      }
+    },
+    {
+      "query": "A woman in a red striped plaid shirt is applying makeup.",
+      "video": "1FQbzjvqr1w_60.0_210.0.mp4",
+      "duration": 151.0,
+      "gt": [[36.0, 48.0], [82.0, 92.0], [98.0, 102.0], [104.0, 108.0], [112.0, 116.0]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[0.0, 126.92]],
+          "reasoning": "The video starts with a woman in a red striped plaid shirt applying makeup. She is seen holding a makeup product and applying it to her face."
+        },
+        "TimeLens-8B": {
+          "pred": [[0.0, 126.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[0.0, 127.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[0.0, 28.6], [30.1, 50.9], [51.4, 100.7], [101.2, 126.0]],
+          "reasoning": "The given query happens in 0.0 - 28.6 seconds, 30.1 - 50.9 seconds, 51.4 - 100.7 seconds, and 101.2 - 126.0 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[30.13, 49.33], [81.52, 92.72], [104.42, 107.42], [111.72, 119.72]],
+          "reasoning": "I need to localize the moments relevant to A woman in a red striped plaid shirt is applying makeup. The corresponding segments are as follows. A woman in a red striped plaid shirt is applying makeup by rubbing a white stick onto her face. This occurs from 30.13 to 49.33 seconds. A woman in a red striped plaid shirt is applying makeup by rubbing a white pad onto her face. This occurs from 81.52 to 92.72 seconds. A woman in a red striped plaid shirt is applying makeup by drawing a black line on her upper lip. This occurs from 104.42 to 107.42 seconds. A woman in a red striped plaid shirt is applying makeup by drawing a black line on her lower lip. This occurs from 111.72 to 119.72 seconds."
+        }
+      }
+    },
+    {
+      "query": "A woman with black hair speaking in front of the camera",
+      "video": "_fLfMBVGhZY_660.0_810.0.mp4",
+      "duration": 151.0,
+      "gt": [[0.0, 4.0], [20.0, 52.0], [64.0, 74.0], [78.0, 82.0], [86.0, 90.0], [98.0, 102.0], [102.0, 116.0], [118.0, 124.0]],
+      "models": {
+        "Time-R1-7B": {
+          "pred": [[16.98, 51.02]],
+          "reasoning": "The event 'A woman with black hair speaking in front of the camera' occurs between 16.98 and 51.02 seconds."
+        },
+        "TimeLens-8B": {
+          "pred": [[0.0, 49.0]]
+        },
+        "TimeLens2-8B": {
+          "pred": [[0.0, 50.0]]
+        },
+        "MUSEG-7B": {
+          "pred": [[18.3, 52.4]],
+          "reasoning": "The given query happens in 18.30 - 52.40 seconds."
+        },
+        "EGO-8B (Ours)": {
+          "pred": [[0.0, 5.43], [19.12, 50.03], [65.12, 75.12], [85.72, 91.72], [101.22, 124.52]],
+          "reasoning": "I need to localize the moments relevant to A woman with black hair speaking in front of the camera. The corresponding segments are as follows. A woman with black hair speaking in front of the camera while sitting indoors at a table. This occurs from 0.00 to 5.43 seconds. A woman with black hair speaking in front of the camera while sitting indoors at a table with a man in the background. This occurs from 19.12 to 50.03 seconds. A woman with black hair speaking in front of the camera while walking through an outdoor market. This occurs from 65.12 to 75.12 seconds. A woman with black hair speaking in front of the camera while standing outdoors near green plants. This occurs from 85.72 to 91.72 seconds. A woman with black hair speaking in front of the camera while sitting in the back seat of a car. This occurs from 101.22 to 124.52 seconds."
+        }
+      }
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const datasets = JSON.parse(document.getElementById('amtg-cases').textContent);
+  const template = document.getElementById('amtg-carousel');
+  const ours = 'EGO-8B (Ours)';
+
+  function modelRow(name, intervals, reasoning, kind) {
+    const row = document.createElement('div');
+    row.className = 'amtg-model ' + kind;
+    const heading = document.createElement('strong');
+    heading.textContent = name;
+    row.append(heading);
+    if (reasoning) {
+      const thought = document.createElement('p');
+      thought.className = 'amtg-thought';
+      thought.textContent = reasoning;
+      row.append(thought);
+    }
+    if (!intervals.length) {
+      const empty = document.createElement('p');
+      empty.className = 'amtg-empty';
+      empty.textContent = 'No matching moment';
+      row.append(empty);
+      return row;
+    }
+    const track = document.createElement('div');
+    track.className = 'amtg-track';
+    for (const [start, end] of intervals) {
+      const bar = document.createElement('button');
+      bar.type = 'button';
+      bar.className = 'amtg-bar';
+      bar.dataset.start = start;
+      bar.dataset.end = end;
+      bar.title = start + '–' + end + ' s';
+      bar.setAttribute('aria-label', 'Play ' + name + ' interval from ' + start + ' to ' + end + ' seconds');
+      track.append(bar);
+    }
+    const times = document.createElement('div');
+    times.className = 'amtg-times';
+    times.textContent = intervals.map(([start, end]) => start + '–' + end + ' s').join(' · ');
+    row.append(track, times);
+    return row;
+  }
+
+  for (const section of document.querySelectorAll('.amtg-gallery section')) {
+    const dataset = section.dataset.dataset;
+    const cases = datasets[dataset];
+    const card = template.content.firstElementChild.cloneNode(true);
+    const video = card.querySelector('video');
+    const main = card.querySelector('.amtg-main-rows');
+    const baselines = card.querySelector('.amtg-baselines > div');
+    card.setAttribute('aria-label', dataset + ' examples');
+    section.append(card);
+    let index = 0;
+    let activeBar = null;
+    let stopTimer;
+
+    function clearIntervalSelection() {
+      clearTimeout(stopTimer);
+      if (activeBar) activeBar.removeAttribute('aria-current');
+      activeBar = null;
+    }
+
+    function scheduleIntervalEnd() {
+      clearTimeout(stopTimer);
+      if (!activeBar || video.paused || video.seeking || !Number.isFinite(video.duration)) return;
+      const end = Math.min(Number(activeBar.dataset.end), video.duration);
+      const remaining = end - video.currentTime;
+      if (remaining <= 0) {
+        clearIntervalSelection();
+        video.pause();
+        video.currentTime = end;
+      } else if (video.playbackRate > 0) {
+        // Recheck the media clock when the deadline arrives in case the clip buffered.
+        stopTimer = setTimeout(scheduleIntervalEnd, Math.max(16, remaining * 1000 / video.playbackRate));
+      }
+    }
+
+    function scaleTimelines(duration) {
+      if (!(duration > 0)) return;
+      for (const bar of card.querySelectorAll('.amtg-bar')) {
+        const start = Math.min(Number(bar.dataset.start), duration);
+        const end = Math.min(Number(bar.dataset.end), duration);
+        bar.style.left = (100 * start / duration) + '%';
+        bar.style.width = (100 * (end - start) / duration) + '%';
+      }
+    }
+
+    function showCase(step) {
+      clearIntervalSelection();
+      index = (index + step + cases.length) % cases.length;
+      const example = cases[index];
+      card.querySelector('.amtg-counter').textContent = 'Case ' + (index + 1) + ' / ' + cases.length;
+      card.querySelector('.amtg-query > div').textContent = example.query;
+      video.setAttribute('aria-label', example.query);
+      video.src = '/uploads/AMTG/videos/' + encodeURIComponent(example.video);
+      main.replaceChildren(modelRow('Ground truth', example.gt, '', 'amtg-truth'));
+      baselines.replaceChildren();
+      for (const [name, result] of Object.entries(example.models)) {
+        const isOurs = name === ours;
+        const host = isOurs ? main : baselines;
+        host.append(modelRow(name, result.pred, result.reasoning, isOurs ? 'amtg-ego' : ''));
+      }
+      scaleTimelines(example.duration);
+    }
+
+    video.addEventListener('loadedmetadata', () => scaleTimelines(video.duration));
+    for (const name of ['playing', 'seeked', 'ratechange', 'timeupdate']) {
+      video.addEventListener(name, scheduleIntervalEnd);
+    }
+    video.addEventListener('ended', clearIntervalSelection);
+    card.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-step')) {
+        showCase(Number(button.dataset.step));
+      } else if (button.classList.contains('amtg-bar')) {
+        clearIntervalSelection();
+        activeBar = button;
+        button.setAttribute('aria-current', 'true');
+        video.currentTime = Number(button.dataset.start);
+        video.play().catch(() => {
+          if (activeBar === button && video.paused) clearIntervalSelection();
+        });
+      }
+    });
+    card.addEventListener('keydown', event => {
+      if (event.target === video || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showCase(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    showCase(0);
+  }
+})();
+</script>
+<hr>
+<h2 id="-citation">📖 Citation</h2>
+<pre><code class="language-bibtex">@InProceedings{Zheng_2027_ICLR,
+  author    = {Zheng, Minghang and Wei, Jingli and Yang, Hong-Yi and Gao, Hong and Xu, Yutong and Peng, Yuxin and Liu, Yang},
+  title     = {Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=S8IQya30jR}
+}
+</code></pre>
+</div>
+
+    
+
+  </div>
+</div>
+  </div>
+
+  <div class="page-footer">
+    
+    
+    <div class="container">
+      <footer class="site-footer">
+
+  
+
+
+
+  
+
+  
+  
+  <span class="powered-by">
+    <i>Last updated: 22 December 2026</i>
+  </span>
+
+  
+  <p class="powered-by">
+    Copyright © 2026 Minghang Zheng
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  
+</footer>
+    </div>
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    <script src="/js/vendor-bundle.min.b73dfaac3b6499dc997741748a7c3fe2.js"></script>
+
+    
+    
+    
+      
+      
+        <script src="https://cdn.jsdelivr.net/gh/desandro/imagesloaded@v4.1.4/imagesloaded.pkgd.min.js" integrity="sha512-S5PZ9GxJZO16tT9r3WJp/Safn31eu8uWrzglMahDT4dsmgqWonRY9grk3j+3tfuPr9WJNsfooOR7Gi7HL5W2jw==" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/gh/metafizzy/isotope@v3.0.6/dist/isotope.pkgd.min.js" integrity="sha512-Zq2BOxyhvnRFXu0+WE6ojpZLOU2jdnqbrM1hmVdGzyeCa1DgM3X5Q4A/Is9xA1IkbUeDd7755dNNI/PzSf2Pew==" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+
+      
+        
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.1/build/highlight.min.js" integrity="sha512-Ypjm0o7jOxAd4hpdoppSEN0TQOC19UtPAqD+4s5AlXmUvbmmS/YMxYqAqarQYyxTnB6/rqip9qcxlNB/3U9Wdg==" crossorigin="anonymous"></script>
+        
+        
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.1/build/languages/r.min.js" crossorigin="anonymous"></script>
+        
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.1/build/languages/python.min.js" crossorigin="anonymous"></script>
+        
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.1/build/languages/latex.min.js" crossorigin="anonymous"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.min.js" integrity="" crossorigin="anonymous"></script>
+    
+
+    
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdn.jsdelivr.net/gh/krisk/Fuse@v3.2.1/dist/fuse.min.js" integrity="sha512-o38bmzBGX+hD3JHWUFCDA09btWaqrNmoJ3RXLlrysA7PP01Kgs4UlE4MhelE1v5dJR3+cxlR4qQlotsW7jKsnw==" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/gh/julmot/mark.js@8.11.1/dist/jquery.mark.min.js" integrity="sha512-mhbv5DqBMgrWL+32MmsDOt/OAvqr/cHimk6B8y/bx/xS88MVkYGPiVv2ixKVrkywF2qHplNRUvFsAHUdxZ3Krg==" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.7cd6ec29d281a73c92a2958a1584aadc.js"></script>
+
+    <script>
+  $('[data-toggle="tooltip"]').tooltip({
+    trigger : 'hover'
+  })
+  if ($(".pub").length > 0) {
+    $("head title").text($(".pub h1").text())
+    $("link[rel='icon']").remove()
+    $(".page-header").hide()
+    $(".page-footer").hide()
+    
+  }
+  
+</script>
+
+
+</body>
+</html>

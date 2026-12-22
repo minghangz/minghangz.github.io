@@ -5,12 +5,782 @@
     <link>https://minghangz.github.io/author/yuxin-peng/</link>
       <atom:link href="https://minghangz.github.io/author/yuxin-peng/index.xml" rel="self" type="application/rss+xml" />
     <description>Yuxin Peng</description>
-    <generator>Wowchemy (https://wowchemy.com)</generator><language>en-us</language><copyright>Copyright © 2026 Minghang Zheng</copyright><lastBuildDate>Fri, 01 May 2026 00:00:00 +0000</lastBuildDate>
+    <generator>Wowchemy (https://wowchemy.com)</generator><language>en-us</language><copyright>Copyright © 2026 Minghang Zheng</copyright><lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
     <image>
       <url>https://minghangz.github.io/media/icon_hub259b9e287cb654bd255d2333b0dd2cd_21941_512x512_fill_lanczos_center_3.png</url>
       <title>Yuxin Peng</title>
       <link>https://minghangz.github.io/author/yuxin-peng/</link>
     </image>
+    
+    <item>
+      <title>Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model</title>
+      <link>https://minghangz.github.io/publication/amtg/</link>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <guid>https://minghangz.github.io/publication/amtg/</guid>
+      <description>&lt;style&gt;
+.amtg-modules, .amtg-table-panel, .amtg-gallery {
+  --surface: #fff;
+  --panel: #f7f9fb;
+  --line: #dfe5eb;
+  --ink: #202a38;
+  --muted: #526174;
+  --ours-bg: #e7f7f3;
+  --ours-ink: #166657;
+  color: var(--ink);
+}
+.dark .amtg-modules, .dark .amtg-table-panel, .dark .amtg-gallery {
+  --surface: #232b37;
+  --panel: #2a3442;
+  --line: #465363;
+  --ink: #eef2f7;
+  --muted: #c1ccd8;
+  --ours-bg: #224440;
+  --ours-ink: #a8e5d5;
+}
+.amtg-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.amtg-table-panel {
+  max-width: 880px;
+  margin: 1.3rem auto;
+  padding: clamp(8px, 2vw, 20px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.amtg-table-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(25, 40, 57, .08);
+}
+.article-style .amtg-table {
+  display: table;
+  width: 100%;
+  min-width: 490px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+}
+.article-style .amtg-results { min-width: 650px; }
+.amtg-table caption {
+  caption-side: top;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: .94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.article-style .amtg-table th, .article-style .amtg-table td {
+  padding: .57rem .45rem;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.amtg-table tbody tr { background: var(--surface); }
+.amtg-table tbody tr:nth-child(even) { background: var(--panel); }
+.article-style .amtg-table thead th {
+  background: #202c3d;
+  color: white;
+  border-color: #47586d;
+  font-weight: 600;
+}
+.article-style .amtg-results thead th {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--line);
+}
+.article-style .amtg-results thead tr:nth-child(2) th { color: var(--muted); }
+.article-style .amtg-results .amtg-reference &gt; * {
+  color: #737373;
+  font-weight: 400;
+}
+.dark .article-style .amtg-results .amtg-reference &gt; * { color: #adadad; }
+.amtg-results colgroup + colgroup { border-left: 1px solid var(--line); }
+.article-style .amtg-table tbody tr.amtg-ours {
+  color: var(--ours-ink);
+  background: var(--ours-bg);
+}
+.amtg-table tbody tr:last-child &gt; * { border-bottom: 0; }
+@media (max-width: 600px) {
+  .article-style .amtg-table {
+    min-width: 290px;
+    table-layout: fixed;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .article-style .amtg-results { min-width: 312px; }
+  .article-style .amtg-table th, .article-style .amtg-table td {
+    padding: .48rem 2px;
+    white-space: normal;
+  }
+  .amtg-table thead tr:first-child th:first-child { width: 29%; }
+  .amtg-results colgroup:first-of-type col,
+  .amtg-results thead tr:first-child th:first-child { width: 25%; }
+  .article-style .amtg-results thead tr:nth-child(2) th {
+    padding-inline: 0;
+    font-size: clamp(11px, 2.9vw, 14px);
+  }
+}
+.amtg-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 18px;
+  margin: 1.4rem auto;
+}
+.amtg-module {
+  border: 1px solid var(--line);
+  border-top: 5px solid #3182ce;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(25, 40, 57, .07);
+  padding: 22px 20px;
+}
+.amtg-module:nth-child(2) { border-top-color: #dd762e; }
+.amtg-module:nth-child(3) { border-top-color: #319574; }
+.amtg-module h3, .amtg-module h4 { margin: 0 0 .7rem; color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+.amtg-module p { margin: 0; color: var(--muted); line-height: 1.6; font-size: .92rem; }
+.amtg-module strong { color: var(--ink); }
+.amtg-motivation { margin: .7rem auto 1.5rem; }
+.amtg-motivation .amtg-module {
+  border-top: 1px solid var(--line);
+  border-left: 4px solid #8596a4;
+  padding: 16px 18px;
+  box-shadow: none;
+}
+.amtg-motivation .amtg-solution { border-left-color: #319574; }
+
+/* The video, case counter, query box, and model rows follow the OmniVTG gallery. */
+.amtg-gallery { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, sans-serif; }
+.amtg-gallery h3 { margin: 1.5rem 0 .65rem; font-size: 1.17rem; }
+.amtg-carousel {
+  margin: 0 0 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .13);
+}
+.amtg-player { position: relative; background: #000; aspect-ratio: 16 / 9; }
+.article-style .amtg-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+}
+.amtg-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  background: rgba(20, 30, 40, .55);
+  backdrop-filter: blur(6px);
+  color: white;
+  cursor: pointer;
+}
+.amtg-arrow[data-step=&#34;-1&#34;] { left: 14px; }
+.amtg-arrow[data-step=&#34;1&#34;] { right: 14px; }
+@media (hover: hover) {
+  .amtg-arrow { opacity: 0; transition: opacity .16s; }
+  .amtg-player:hover .amtg-arrow, .amtg-carousel:focus-within .amtg-arrow { opacity: 1; }
+}
+.amtg-info { padding: clamp(14px, 2.5vw, 24px); }
+.amtg-counter, .amtg-query { background: var(--panel); }
+.amtg-counter { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: .78rem; color: var(--muted); }
+.amtg-query, .amtg-model { margin-top: 12px; padding: 14px 16px; border-radius: 12px; }
+.amtg-query { font-size: .98rem; line-height: 1.5; }
+.amtg-query &gt; strong { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.amtg-model {
+  --signal: #718397;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: .85rem;
+}
+.amtg-truth { --signal: #2a9456; background: rgba(52,199,89,.05); border-color: rgba(52,169,89,.3); }
+.amtg-ego { --signal: #287ada; background: rgba(0,122,255,.05); border-color: rgba(0,122,255,.25); }
+.amtg-thought, .amtg-empty { margin: .5rem 0 0; color: var(--muted); }
+.amtg-thought { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; }
+.amtg-track {
+  position: relative;
+  height: 28px;
+  margin: .45rem 0 .15rem;
+}
+.amtg-track::before, .amtg-bar::after {
+  content: &#34;&#34;;
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+.amtg-bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.amtg-bar::after {
+  background: var(--signal);
+  border-inline: 1px solid var(--surface);
+}
+.amtg-bar:hover::after, .amtg-bar[aria-current]::after { inset-block: 4px; }
+.amtg-bar:focus-visible { z-index: 1; outline: 2px solid var(--ink); }
+.amtg-times { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.amtg-baselines { margin-top: .8rem; }
+.amtg-baselines summary { font-size: .85rem; font-weight: 600; cursor: pointer; }
+&lt;/style&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-motivation&#34;&gt;💡 Motivation&lt;/h2&gt;
+&lt;h3 id=&#34;how-many-times-does-the-event-occur&#34;&gt;How many times does the event occur?&lt;/h3&gt;
+&lt;div class=&#34;amtg-modules amtg-motivation&#34;&gt;
+  &lt;div class=&#34;amtg-module&#34;&gt;
+    &lt;h4&gt;Existing task · The single-event assumption&lt;/h4&gt;
+    &lt;p&gt;Conventional video temporal grounding assumes the target event occurs &lt;strong&gt;exactly once&lt;/strong&gt;. Users cannot know in advance &lt;strong&gt;whether it occurs&lt;/strong&gt; or &lt;strong&gt;how often&lt;/strong&gt;.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;amtg-module amtg-solution&#34;&gt;
+    &lt;h4&gt;Our proposed task · Any-Moment Temporal Grounding (AMTG)&lt;/h4&gt;
+    &lt;p&gt;The model must localize &lt;strong&gt;every occurrence&lt;/strong&gt; of the queried event. It returns all matching time intervals, or &lt;strong&gt;an empty set&lt;/strong&gt; if the event is absent.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;why-does-conventional-reinforcement-learning-struggle-with-amtg&#34;&gt;Why does conventional reinforcement learning struggle with AMTG?&lt;/h3&gt;
+&lt;p&gt;An AMTG model can locate some events accurately and misplace others in the same rollout. Conventional sequence-level reinforcement learning assigns &lt;strong&gt;a shared advantage to every prediction in that rollout&lt;/strong&gt;, so the predictions are reinforced or penalized together. In the figure below, this rewards the poorly localized &lt;strong&gt;P1&lt;/strong&gt; in a high-scoring rollout and penalizes the accurate &lt;strong&gt;P3&lt;/strong&gt; in a low-scoring rollout.&lt;/p&gt;
+&lt;figure class=&#34;amtg-figure&#34;&gt;
+  &lt;img src=&#34;https://minghangz.github.io/uploads/AMTG/teaser-c.png&#34; width=&#34;1980&#34; height=&#34;523&#34; loading=&#34;lazy&#34; data-zoomable alt=&#34;Two rollouts of the same video. A shared advantage rewards an inaccurate P1 and penalizes an accurate P3. Event-specific advantages reverse those signals.&#34;&gt;
+&lt;/figure&gt;
+&lt;h3 id=&#34;our-contributions&#34;&gt;Our contributions&lt;/h3&gt;
+&lt;div class=&#34;amtg-modules amtg-motivation&#34;&gt;
+  &lt;div class=&#34;amtg-module amtg-solution&#34;&gt;
+    &lt;h4&gt;AnyMoment · Dataset&lt;/h4&gt;
+    &lt;p&gt;&lt;strong&gt;58.1K queries&lt;/strong&gt; cover absent, single, and recurring events. They test whether a model can both &lt;strong&gt;find every occurrence&lt;/strong&gt; and &lt;strong&gt;reject an absent event&lt;/strong&gt;.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;amtg-module amtg-solution&#34;&gt;
+    &lt;h4&gt;EGO · Event-wise Grounding Optimization&lt;/h4&gt;
+    &lt;p&gt;EGO trains a model to &lt;strong&gt;reason about each occurrence&lt;/strong&gt; and assigns &lt;strong&gt;credit to each predicted interval&lt;/strong&gt; according to its localization quality.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-the-anymoment-dataset&#34;&gt;🗂️ The AnyMoment Dataset&lt;/h2&gt;
+&lt;p&gt;AnyMoment draws on &lt;strong&gt;HACS&lt;/strong&gt; for repeated human actions and &lt;strong&gt;InternVid&lt;/strong&gt; for open-domain footage. Of its &lt;strong&gt;58.1K queries&lt;/strong&gt;, 26.0K describe absent events. Together with single- and multi-event queries, these examples let us evaluate both rejection and localization on the same benchmark. The manually inspected test set contains 3,200 HACS queries and 3,000 InternVid queries, with no videos shared between training and testing.&lt;/p&gt;
+&lt;div class=&#34;amtg-table-panel&#34;&gt;
+  &lt;div class=&#34;amtg-table-scroll&#34; tabindex=&#34;0&#34; role=&#34;region&#34; aria-labelledby=&#34;amtg-dataset-caption&#34;&gt;
+    &lt;table class=&#34;amtg-table&#34;&gt;
+      &lt;caption id=&#34;amtg-dataset-caption&#34;&gt;Table 1. Queries grouped by the number of matching moments&lt;/caption&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope=&#34;col&#34;&gt;Dataset&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;Domain&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;Zero&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;Single&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;Multiple&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;ANet-Captions&lt;/th&gt;&lt;td&gt;Activity&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;72.0K&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;Charades-STA&lt;/th&gt;&lt;td&gt;Activity&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;16.1K&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;TACoS&lt;/th&gt;&lt;td&gt;Cooking&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;18.2K&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;DiDeMo&lt;/th&gt;&lt;td&gt;Open&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;41.2K&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;QVHighlights&lt;/th&gt;&lt;td&gt;Vlog/News&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;5.8K&lt;/td&gt;&lt;td&gt;2.9K&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;QV-M2&lt;/th&gt;&lt;td&gt;Vlog/News&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;0.74K&lt;/td&gt;&lt;td&gt;1.47K&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;OMTG&lt;/th&gt;&lt;td&gt;Open&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;1.37K&lt;/td&gt;&lt;td&gt;54.82K&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&#34;amtg-ours&#34;&gt;&lt;th scope=&#34;row&#34;&gt;AnyMoment (Ours)&lt;/th&gt;&lt;td&gt;Open&lt;/td&gt;&lt;td&gt;&lt;strong&gt;26.0K&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;7.5K&lt;/td&gt;&lt;td&gt;24.6K&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-method-overview&#34;&gt;🛠️ Method Overview&lt;/h2&gt;
+&lt;figure class=&#34;amtg-figure&#34;&gt;
+  &lt;img src=&#34;https://minghangz.github.io/uploads/AMTG/method.png&#34; width=&#34;1442&#34; height=&#34;747&#34; loading=&#34;lazy&#34; data-zoomable alt=&#34;EGO training pipeline. Difficulty-aware sampling partitions the data for supervised fine-tuning and reinforcement learning. Occurrence-aware reasoning supplies subqueries, and event-level advantages update the model.&#34;&gt;
+&lt;/figure&gt;
+&lt;div class=&#34;amtg-modules&#34;&gt;
+  &lt;div class=&#34;amtg-module&#34;&gt;
+    &lt;h3&gt;Bivariate Difficulty-Aware Sampling&lt;/h3&gt;
+    &lt;p&gt;We measure two difficulties separately: &lt;strong&gt;counting occurrences&lt;/strong&gt; and &lt;strong&gt;locating their boundaries&lt;/strong&gt;. Moderately difficult examples go to reinforcement learning. The remaining examples support supervised fine-tuning.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;amtg-module&#34;&gt;
+    &lt;h3&gt;Occurrence-Aware Chain-of-Thought Reasoning&lt;/h3&gt;
+    &lt;p&gt;EGO breaks &lt;strong&gt;one multi-event query&lt;/strong&gt; into &lt;strong&gt;simpler single-event grounding problems&lt;/strong&gt;. It describes what distinguishes each occurrence, then uses that description to locate one interval in the video.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;amtg-module&#34;&gt;
+    &lt;h3&gt;Fine-Grained Event-Level Credit Assignment&lt;/h3&gt;
+    &lt;p&gt;Across rollouts, predictions for the same annotated event form a &lt;strong&gt;local group&lt;/strong&gt;. Within each group, EGO computes a &lt;strong&gt;separate advantage for each prediction&lt;/strong&gt;, so it can reinforce a correct interval and penalize an incorrect one in the same rollout.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-key-results&#34;&gt;📊 Key Results&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;mIoU&lt;/strong&gt; measures how closely the predicted intervals overlap the annotated moments. &lt;strong&gt;F1@0.7&lt;/strong&gt; measures how precisely and completely the model retrieves matching occurrences under a strict temporal overlap criterion. &lt;strong&gt;RejF1&lt;/strong&gt; measures how reliably the model identifies queries with no matching moment.&lt;/p&gt;
+&lt;p&gt;Gray rows show frontier models for reference. &lt;strong&gt;Bold&lt;/strong&gt; marks the best score among the four temporal grounding models.&lt;/p&gt;
+&lt;div class=&#34;amtg-table-panel&#34;&gt;
+  &lt;div class=&#34;amtg-table-scroll&#34; tabindex=&#34;0&#34; role=&#34;region&#34; aria-labelledby=&#34;amtg-results-caption&#34;&gt;
+    &lt;table class=&#34;amtg-table amtg-results&#34;&gt;
+      &lt;caption id=&#34;amtg-results-caption&#34;&gt;Table 2. Localization and rejection on the AnyMoment test sets (%)&lt;/caption&gt;
+      &lt;colgroup&gt;&lt;col&gt;&lt;/colgroup&gt;&lt;colgroup span=&#34;3&#34;&gt;&lt;/colgroup&gt;&lt;colgroup span=&#34;3&#34;&gt;&lt;/colgroup&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th rowspan=&#34;2&#34; scope=&#34;col&#34;&gt;Method&lt;/th&gt;&lt;th colspan=&#34;3&#34; scope=&#34;colgroup&#34;&gt;AnyMoment-HACS&lt;/th&gt;&lt;th colspan=&#34;3&#34; scope=&#34;colgroup&#34;&gt;AnyMoment-InternVid&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;col&#34;&gt;mIoU&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;F1@0.7&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;RejF1&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;mIoU&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;F1@0.7&lt;/th&gt;&lt;th scope=&#34;col&#34;&gt;RejF1&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr class=&#34;amtg-reference&#34;&gt;&lt;th scope=&#34;row&#34;&gt;GPT-6.1-sol&lt;/th&gt;&lt;td&gt;34.4&lt;/td&gt;&lt;td&gt;24.9&lt;/td&gt;&lt;td&gt;83.8&lt;/td&gt;&lt;td&gt;54.2&lt;/td&gt;&lt;td&gt;48.0&lt;/td&gt;&lt;td&gt;95.8&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&#34;amtg-reference&#34;&gt;&lt;th scope=&#34;row&#34;&gt;Gemini-3.1-pro&lt;/th&gt;&lt;td&gt;36.2&lt;/td&gt;&lt;td&gt;26.2&lt;/td&gt;&lt;td&gt;78.3&lt;/td&gt;&lt;td&gt;55.9&lt;/td&gt;&lt;td&gt;49.2&lt;/td&gt;&lt;td&gt;92.0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;TimeLens-8B&lt;/th&gt;&lt;td&gt;20.8&lt;/td&gt;&lt;td&gt;16.1&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;33.3&lt;/td&gt;&lt;td&gt;21.1&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;TimeLens2-8B&lt;/th&gt;&lt;td&gt;24.0&lt;/td&gt;&lt;td&gt;18.1&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;36.7&lt;/td&gt;&lt;td&gt;23.0&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th scope=&#34;row&#34;&gt;MUSEG-7B&lt;/th&gt;&lt;td&gt;33.6&lt;/td&gt;&lt;td&gt;23.2&lt;/td&gt;&lt;td&gt;0.0&lt;/td&gt;&lt;td&gt;40.2&lt;/td&gt;&lt;td&gt;24.9&lt;/td&gt;&lt;td&gt;0.7&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&#34;amtg-ours&#34;&gt;&lt;th scope=&#34;row&#34;&gt;EGO-8B (Ours)&lt;/th&gt;&lt;td&gt;&lt;strong&gt;43.3&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;35.0&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;75.0&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;56.4&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;52.7&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;93.5&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-qualitative-results&#34;&gt;🔎 Qualitative Results&lt;/h2&gt;
+&lt;p&gt;Click a colored segment to play that interval. Playback pauses at its end. Use the arrows on the video to browse cases, or expand the baselines to compare predictions.&lt;/p&gt;
+&lt;div class=&#34;amtg-gallery&#34;&gt;
+  &lt;section data-dataset=&#34;AnyMoment-HACS&#34;&gt;&lt;h3&gt;AnyMoment-HACS&lt;/h3&gt;&lt;/section&gt;
+  &lt;section data-dataset=&#34;AnyMoment-InternVid&#34;&gt;&lt;h3&gt;AnyMoment-InternVid&lt;/h3&gt;&lt;/section&gt;
+  &lt;section data-dataset=&#34;QV-M2&#34;&gt;&lt;h3&gt;QV-M2&lt;/h3&gt;&lt;/section&gt;
+  &lt;template id=&#34;amtg-carousel&#34;&gt;
+    &lt;article class=&#34;amtg-carousel&#34; tabindex=&#34;0&#34;&gt;
+      &lt;div class=&#34;amtg-player&#34;&gt;
+        &lt;video controls playsinline preload=&#34;metadata&#34;&gt;&lt;/video&gt;
+        &lt;button type=&#34;button&#34; class=&#34;amtg-arrow&#34; data-step=&#34;-1&#34; aria-label=&#34;Previous case&#34;&gt;❮&lt;/button&gt;
+        &lt;button type=&#34;button&#34; class=&#34;amtg-arrow&#34; data-step=&#34;1&#34; aria-label=&#34;Next case&#34;&gt;❯&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&#34;amtg-info&#34;&gt;
+        &lt;span class=&#34;amtg-counter&#34; aria-live=&#34;polite&#34;&gt;&lt;/span&gt;
+        &lt;div class=&#34;amtg-query&#34;&gt;&lt;strong&gt;Query&lt;/strong&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&#34;amtg-main-rows&#34;&gt;&lt;/div&gt;
+        &lt;details class=&#34;amtg-baselines&#34;&gt;&lt;summary&gt;Compare four baselines&lt;/summary&gt;&lt;div&gt;&lt;/div&gt;&lt;/details&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/template&gt;
+  &lt;noscript&gt;Enable JavaScript to browse the ten annotated examples.&lt;/noscript&gt;
+&lt;/div&gt;
+&lt;script type=&#34;application/json&#34; id=&#34;amtg-cases&#34;&gt;
+{
+  &#34;AnyMoment-HACS&#34;: [
+    {
+      &#34;query&#34;: &#34;People are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice.&#34;,
+      &#34;video&#34;: &#34;-lpY2f3Y5gI.mp4&#34;,
+      &#34;duration&#34;: 174.92,
+      &#34;gt&#34;: [[12.64, 71.11], [104.58, 145.99]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[10.6, 91.5]],
+          &#34;reasoning&#34;: &#34;The event \&#34;People are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice.\&#34; occurs from 10.60 to 91.50 seconds.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[11.0, 67.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[12.0, 91.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[12.0, 34.8], [35.6, 90.7], [100.8, 150.8]],
+          &#34;reasoning&#34;: &#34;The action happens in 12.00 - 34.80 seconds, 35.60 - 90.70 seconds, and 100.80 - 150.80 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[12.32, 77.22], [104.12, 145.72]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to People are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice. The corresponding segments are as follows. Two people are ice fishing by holding small fishing rods over a circular hole cut into the snow-covered ice, with one person wearing a blue and orange beanie. This occurs from 12.32 to 77.22 seconds. A single person is ice fishing by holding a small fishing rod over a circular hole cut into the snow-covered ice. This occurs from 104.12 to 145.72 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;A person polishes the toe of a black boot by rubbing it with a small white cloth in circular motions.&#34;,
+      &#34;video&#34;: &#34;2tMXRHItRNI.mp4&#34;,
+      &#34;duration&#34;: 163.5,
+      &#34;gt&#34;: [[58.99, 68.2], [85.5, 91.58], [100.57, 126.52]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[56.98, 126.88]],
+          &#34;reasoning&#34;: &#34;The event \&#34;A person polishes the toe of a black boot by rubbing it with a small white cloth in circular motions.\&#34; occurs between 56.98 and 126.88 seconds.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[84.0, 89.0], [100.0, 105.0], [116.0, 120.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[58.0, 126.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[56.0, 128.9]],
+          &#34;reasoning&#34;: &#34;The given query happens in 56.0 - 128.9 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[58.73, 70.42], [85.82, 91.92], [100.82, 126.42]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to A person polishes the toe of a black boot by rubbing it with a small white cloth in circular motions. The corresponding segments are as follows. A person polishes the toe of a black boot for the first time by rubbing it with a small white cloth in circular motions. This occurs from 58.73 to 70.42 seconds. A person polishes the toe of a black boot for the second time by rubbing it with a small white cloth in circular motions. This occurs from 85.82 to 91.92 seconds. A person polishes the toe of a black boot for the third time by rubbing it with a small white cloth in circular motions. This occurs from 100.82 to 126.42 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;A person wearing a black shirt and bright orange pants rides a bicycle across a paved parking lot.&#34;,
+      &#34;video&#34;: &#34;07kkrW-7nyc.mp4&#34;,
+      &#34;duration&#34;: 187.75,
+      &#34;gt&#34;: [],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[0.0, 16.98]],
+          &#34;reasoning&#34;: &#34;The event \&#34;A person wearing a black shirt and bright orange pants rides a bicycle across a paved parking lot.\&#34; occurs at the beginning of the video.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 12.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[63.0, 180.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[26.0, 51.8]],
+          &#34;reasoning&#34;: &#34;The given query happens in 26.00 - 51.80 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [],
+          &#34;reasoning&#34;: &#34;The video does not show a person wearing a black shirt and bright orange pants riding a bicycle across a paved parking lot, because the video shows the person riding a longboard, not a bicycle.&#34;
+        }
+      }
+    }
+  ],
+  &#34;AnyMoment-InternVid&#34;: [
+    {
+      &#34;query&#34;: &#34;The fishing rods are set up on the bank of the water.&#34;,
+      &#34;video&#34;: &#34;0fGNWaPOaCs.mp4&#34;,
+      &#34;duration&#34;: 67.5,
+      &#34;gt&#34;: [[10.5, 23.0], [31.0, 35.899], [61.0, 67.5]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[9.6, 20.0]],
+          &#34;reasoning&#34;: &#34;The event \&#34;The fishing rods are set up on the bank of the water.\&#34; occurs between 9.60 and 20.00 seconds in the video.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[29.0, 34.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[9.0, 34.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[10.2, 20.8], [29.3, 33.4], [56.0, 63.7]],
+          &#34;reasoning&#34;: &#34;The action happens in 10.20 - 20.80 seconds, 29.30 - 33.40 seconds, and 56.00 - 63.70 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[9.83, 14.73], [30.93, 35.73], [60.83, 66.83]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to The fishing rods are set up on the bank of the water. The corresponding segments are as follows. The fishing rods are set up on the grassy bank of the water. This occurs from 9.83 to 14.73 seconds. The fishing rods are set up on the sandy bank of the water. This occurs from 30.93 to 35.73 seconds. The fishing rods are set up on the bank of the water with reeds in the background. This occurs from 60.83 to 66.83 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;The man is taken down by his opponent.&#34;,
+      &#34;video&#34;: &#34;DdBTnVm0KrY.mp4&#34;,
+      &#34;duration&#34;: 28.5,
+      &#34;gt&#34;: [[5.745, 9.616], [10.453, 13.223], [14.294, 16.73], [25.562, 27.865]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[6.0, 11.0]],
+          &#34;reasoning&#34;: &#34;The event &#39;The man is taken down by his opponent.&#39; occurs between 6.00 and 11.00 seconds.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 1.0], [5.0, 8.0], [10.0, 12.0], [14.0, 16.0], [17.0, 20.0], [25.0, 27.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 8.0], [10.0, 16.0], [18.0, 27.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[4.0, 9.1], [12.3, 26.5]],
+          &#34;reasoning&#34;: &#34;The action happens in 4.00 - 9.10 seconds and 12.30 - 26.50 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[5.83, 9.13], [11.73, 13.23], [15.13, 17.23], [25.83, 28.13]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to The man is taken down by his opponent. The corresponding segments are as follows. The man is taken down by his opponent after being lifted. This occurs from 5.83 to 9.13 seconds. The man is taken down by his opponent after a kick. This occurs from 11.73 to 13.23 seconds. The man is taken down by his opponent after a leg sweep. This occurs from 15.13 to 17.23 seconds. The man is taken down by his opponent after a takedown. This occurs from 25.83 to 28.13 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;A group of illuminated tiger lanterns is on display at night.&#34;,
+      &#34;video&#34;: &#34;0BukrksCvaQ.mp4&#34;,
+      &#34;duration&#34;: 64.5,
+      &#34;gt&#34;: [],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[6.92, 13.56]],
+          &#34;reasoning&#34;: &#34;The event \&#34;A group of illuminated tiger lanterns is on display at night.\&#34; occurs between 6.92 and 13.56 seconds in the video.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[15.0, 19.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[15.0, 19.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[14.6, 19.2]],
+          &#34;reasoning&#34;: &#34;The action happens in 14.60 - 19.20 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [],
+          &#34;reasoning&#34;: &#34;The video segment does not contain the Query: A group of illuminated tiger lanterns is on display at night., because the target segments show illuminated deer lanterns, not tiger lanterns.&#34;
+        }
+      }
+    }
+  ],
+  &#34;QV-M2&#34;: [
+    {
+      &#34;query&#34;: &#34;A woman wearing a denim jacket and a mask walks towards the camera.&#34;,
+      &#34;video&#34;: &#34;0kAcEdn-C1M_210.0_360.0.mp4&#34;,
+      &#34;duration&#34;: 151.0,
+      &#34;gt&#34;: [[42.0, 64.0], [86.0, 100.0]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[43.67, 60.98]],
+          &#34;reasoning&#34;: &#34;The event &#39;A woman wearing a denim jacket and a mask walks towards the camera.&#39; occurs between 43.67 and 60.98 seconds.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[42.0, 52.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[43.0, 62.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[43.8, 62.7]],
+          &#34;reasoning&#34;: &#34;The given query happens in 43.80 - 62.70 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[43.23, 62.42], [88.13, 100.43]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to A woman wearing a denim jacket and a mask walks towards the camera. The corresponding segments are as follows. A woman wearing a denim jacket and a mask walks towards the camera in a store aisle. This occurs from 43.23 to 62.42 seconds. A woman wearing a denim jacket and a mask walks towards the camera in a bright corridor. This occurs from 88.13 to 100.43 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;A woman with curly hair wearing a white top is speaking.&#34;,
+      &#34;video&#34;: &#34;3LSElHQKRho_510.0_660.0.mp4&#34;,
+      &#34;duration&#34;: 151.0,
+      &#34;gt&#34;: [[4.0, 14.0], [30.0, 34.0], [42.0, 48.0], [52.0, 60.0], [96.0, 100.0], [108.0, 112.0], [118.0, 128.0], [142.0, 150.0]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[0.0, 13.6]],
+          &#34;reasoning&#34;: &#34;The event &#39;A woman with curly hair wearing a white top is speaking.&#39; occurs between 0.00 and 13.60 seconds.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[3.0, 14.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[4.0, 13.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[2.6, 13.8], [25.9, 47.0], [50.0, 68.0], [95.0, 149.0]],
+          &#34;reasoning&#34;: &#34;The given query happens in 2.60 - 13.80 seconds, 25.90 - 47.00 seconds, 50.00 - 68.00 seconds, and 95.00 - 149.00 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[4.13, 14.73], [26.22, 39.52], [52.82, 64.22], [96.12, 100.82], [108.22, 117.72], [145.42, 150.12]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to A woman with curly hair wearing a white top is speaking. The corresponding segments are as follows. A woman with curly hair wearing a white top is speaking while standing next to a stone well. This occurs from 4.13 to 14.73 seconds. A woman with curly hair wearing a white top is speaking while standing next to a man under a yellow pavilion. This occurs from 26.22 to 39.52 seconds. A woman with curly hair wearing a white top is speaking while sitting in the passenger seat of a golf cart. This occurs from 52.82 to 64.22 seconds. A woman with curly hair wearing a white top is speaking while standing next to a thatched hut. This occurs from 96.12 to 100.82 seconds. A woman with curly hair wearing a white top is speaking while standing next to a man near a bamboo wall. This occurs from 108.22 to 117.72 seconds. A woman with curly hair wearing a white top is speaking while standing next to a man near a pile of sticks. This occurs from 145.42 to 150.12 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;A woman in a red striped plaid shirt is applying makeup.&#34;,
+      &#34;video&#34;: &#34;1FQbzjvqr1w_60.0_210.0.mp4&#34;,
+      &#34;duration&#34;: 151.0,
+      &#34;gt&#34;: [[36.0, 48.0], [82.0, 92.0], [98.0, 102.0], [104.0, 108.0], [112.0, 116.0]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[0.0, 126.92]],
+          &#34;reasoning&#34;: &#34;The video starts with a woman in a red striped plaid shirt applying makeup. She is seen holding a makeup product and applying it to her face.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 126.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 127.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[0.0, 28.6], [30.1, 50.9], [51.4, 100.7], [101.2, 126.0]],
+          &#34;reasoning&#34;: &#34;The given query happens in 0.0 - 28.6 seconds, 30.1 - 50.9 seconds, 51.4 - 100.7 seconds, and 101.2 - 126.0 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[30.13, 49.33], [81.52, 92.72], [104.42, 107.42], [111.72, 119.72]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to A woman in a red striped plaid shirt is applying makeup. The corresponding segments are as follows. A woman in a red striped plaid shirt is applying makeup by rubbing a white stick onto her face. This occurs from 30.13 to 49.33 seconds. A woman in a red striped plaid shirt is applying makeup by rubbing a white pad onto her face. This occurs from 81.52 to 92.72 seconds. A woman in a red striped plaid shirt is applying makeup by drawing a black line on her upper lip. This occurs from 104.42 to 107.42 seconds. A woman in a red striped plaid shirt is applying makeup by drawing a black line on her lower lip. This occurs from 111.72 to 119.72 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;A woman with black hair speaking in front of the camera&#34;,
+      &#34;video&#34;: &#34;_fLfMBVGhZY_660.0_810.0.mp4&#34;,
+      &#34;duration&#34;: 151.0,
+      &#34;gt&#34;: [[0.0, 4.0], [20.0, 52.0], [64.0, 74.0], [78.0, 82.0], [86.0, 90.0], [98.0, 102.0], [102.0, 116.0], [118.0, 124.0]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[16.98, 51.02]],
+          &#34;reasoning&#34;: &#34;The event &#39;A woman with black hair speaking in front of the camera&#39; occurs between 16.98 and 51.02 seconds.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 49.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[0.0, 50.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[18.3, 52.4]],
+          &#34;reasoning&#34;: &#34;The given query happens in 18.30 - 52.40 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[0.0, 5.43], [19.12, 50.03], [65.12, 75.12], [85.72, 91.72], [101.22, 124.52]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to A woman with black hair speaking in front of the camera. The corresponding segments are as follows. A woman with black hair speaking in front of the camera while sitting indoors at a table. This occurs from 0.00 to 5.43 seconds. A woman with black hair speaking in front of the camera while sitting indoors at a table with a man in the background. This occurs from 19.12 to 50.03 seconds. A woman with black hair speaking in front of the camera while walking through an outdoor market. This occurs from 65.12 to 75.12 seconds. A woman with black hair speaking in front of the camera while standing outdoors near green plants. This occurs from 85.72 to 91.72 seconds. A woman with black hair speaking in front of the camera while sitting in the back seat of a car. This occurs from 101.22 to 124.52 seconds.&#34;
+        }
+      }
+    }
+  ]
+}
+&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const datasets = JSON.parse(document.getElementById(&#39;amtg-cases&#39;).textContent);
+  const template = document.getElementById(&#39;amtg-carousel&#39;);
+  const ours = &#39;EGO-8B (Ours)&#39;;
+
+  function modelRow(name, intervals, reasoning, kind) {
+    const row = document.createElement(&#39;div&#39;);
+    row.className = &#39;amtg-model &#39; + kind;
+    const heading = document.createElement(&#39;strong&#39;);
+    heading.textContent = name;
+    row.append(heading);
+    if (reasoning) {
+      const thought = document.createElement(&#39;p&#39;);
+      thought.className = &#39;amtg-thought&#39;;
+      thought.textContent = reasoning;
+      row.append(thought);
+    }
+    if (!intervals.length) {
+      const empty = document.createElement(&#39;p&#39;);
+      empty.className = &#39;amtg-empty&#39;;
+      empty.textContent = &#39;No matching moment&#39;;
+      row.append(empty);
+      return row;
+    }
+    const track = document.createElement(&#39;div&#39;);
+    track.className = &#39;amtg-track&#39;;
+    for (const [start, end] of intervals) {
+      const bar = document.createElement(&#39;button&#39;);
+      bar.type = &#39;button&#39;;
+      bar.className = &#39;amtg-bar&#39;;
+      bar.dataset.start = start;
+      bar.dataset.end = end;
+      bar.title = start + &#39;–&#39; + end + &#39; s&#39;;
+      bar.setAttribute(&#39;aria-label&#39;, &#39;Play &#39; + name + &#39; interval from &#39; + start + &#39; to &#39; + end + &#39; seconds&#39;);
+      track.append(bar);
+    }
+    const times = document.createElement(&#39;div&#39;);
+    times.className = &#39;amtg-times&#39;;
+    times.textContent = intervals.map(([start, end]) =&gt; start + &#39;–&#39; + end + &#39; s&#39;).join(&#39; · &#39;);
+    row.append(track, times);
+    return row;
+  }
+
+  for (const section of document.querySelectorAll(&#39;.amtg-gallery section&#39;)) {
+    const dataset = section.dataset.dataset;
+    const cases = datasets[dataset];
+    const card = template.content.firstElementChild.cloneNode(true);
+    const video = card.querySelector(&#39;video&#39;);
+    const main = card.querySelector(&#39;.amtg-main-rows&#39;);
+    const baselines = card.querySelector(&#39;.amtg-baselines &gt; div&#39;);
+    card.setAttribute(&#39;aria-label&#39;, dataset + &#39; examples&#39;);
+    section.append(card);
+    let index = 0;
+    let activeBar = null;
+    let stopTimer;
+
+    function clearIntervalSelection() {
+      clearTimeout(stopTimer);
+      if (activeBar) activeBar.removeAttribute(&#39;aria-current&#39;);
+      activeBar = null;
+    }
+
+    function scheduleIntervalEnd() {
+      clearTimeout(stopTimer);
+      if (!activeBar || video.paused || video.seeking || !Number.isFinite(video.duration)) return;
+      const end = Math.min(Number(activeBar.dataset.end), video.duration);
+      const remaining = end - video.currentTime;
+      if (remaining &lt;= 0) {
+        clearIntervalSelection();
+        video.pause();
+        video.currentTime = end;
+      } else if (video.playbackRate &gt; 0) {
+        // Recheck the media clock when the deadline arrives in case the clip buffered.
+        stopTimer = setTimeout(scheduleIntervalEnd, Math.max(16, remaining * 1000 / video.playbackRate));
+      }
+    }
+
+    function scaleTimelines(duration) {
+      if (!(duration &gt; 0)) return;
+      for (const bar of card.querySelectorAll(&#39;.amtg-bar&#39;)) {
+        const start = Math.min(Number(bar.dataset.start), duration);
+        const end = Math.min(Number(bar.dataset.end), duration);
+        bar.style.left = (100 * start / duration) + &#39;%&#39;;
+        bar.style.width = (100 * (end - start) / duration) + &#39;%&#39;;
+      }
+    }
+
+    function showCase(step) {
+      clearIntervalSelection();
+      index = (index + step + cases.length) % cases.length;
+      const example = cases[index];
+      card.querySelector(&#39;.amtg-counter&#39;).textContent = &#39;Case &#39; + (index + 1) + &#39; / &#39; + cases.length;
+      card.querySelector(&#39;.amtg-query &gt; div&#39;).textContent = example.query;
+      video.setAttribute(&#39;aria-label&#39;, example.query);
+      video.src = &#39;/uploads/AMTG/videos/&#39; + encodeURIComponent(example.video);
+      main.replaceChildren(modelRow(&#39;Ground truth&#39;, example.gt, &#39;&#39;, &#39;amtg-truth&#39;));
+      baselines.replaceChildren();
+      for (const [name, result] of Object.entries(example.models)) {
+        const isOurs = name === ours;
+        const host = isOurs ? main : baselines;
+        host.append(modelRow(name, result.pred, result.reasoning, isOurs ? &#39;amtg-ego&#39; : &#39;&#39;));
+      }
+      scaleTimelines(example.duration);
+    }
+
+    video.addEventListener(&#39;loadedmetadata&#39;, () =&gt; scaleTimelines(video.duration));
+    for (const name of [&#39;playing&#39;, &#39;seeked&#39;, &#39;ratechange&#39;, &#39;timeupdate&#39;]) {
+      video.addEventListener(name, scheduleIntervalEnd);
+    }
+    video.addEventListener(&#39;ended&#39;, clearIntervalSelection);
+    card.addEventListener(&#39;click&#39;, event =&gt; {
+      const button = event.target.closest(&#39;button&#39;);
+      if (!button) return;
+      if (button.hasAttribute(&#39;data-step&#39;)) {
+        showCase(Number(button.dataset.step));
+      } else if (button.classList.contains(&#39;amtg-bar&#39;)) {
+        clearIntervalSelection();
+        activeBar = button;
+        button.setAttribute(&#39;aria-current&#39;, &#39;true&#39;);
+        video.currentTime = Number(button.dataset.start);
+        video.play().catch(() =&gt; {
+          if (activeBar === button &amp;&amp; video.paused) clearIntervalSelection();
+        });
+      }
+    });
+    card.addEventListener(&#39;keydown&#39;, event =&gt; {
+      if (event.target === video || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === &#39;ArrowLeft&#39; || event.key === &#39;ArrowRight&#39;) {
+        event.preventDefault();
+        showCase(event.key === &#39;ArrowLeft&#39; ? -1 : 1);
+      }
+    });
+    showCase(0);
+  }
+})();
+&lt;/script&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-citation&#34;&gt;📖 Citation&lt;/h2&gt;
+&lt;pre&gt;&lt;code class=&#34;language-bibtex&#34;&gt;@InProceedings{Zheng_2027_ICLR,
+  author    = {Zheng, Minghang and Wei, Jingli and Yang, Hong-Yi and Gao, Hong and Xu, Yutong and Peng, Yuxin and Liu, Yang},
+  title     = {Zero- and Multi-Event Temporal Grounding with Multimodal Large Language Model},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=S8IQya30jR}
+}
+&lt;/code&gt;&lt;/pre&gt;
+</description>
+    </item>
     
     <item>
       <title>Temporal-Aware Reasoning Optimization for Video Temporal Grounding</title>
