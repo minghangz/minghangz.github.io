@@ -340,7 +340,7 @@
 &lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-qualitative-results&#34;&gt;🔎 Qualitative Results&lt;/h2&gt;
-&lt;p&gt;Click a colored segment to play that interval. Playback pauses at its end. Use the arrows on the video to browse cases, or expand the baselines to compare predictions.&lt;/p&gt;
+&lt;p&gt;The examples include queries with multiple matching events and queries with no matching events. Click a colored segment to play that interval. Playback pauses at its end. Use the arrows on the video to browse cases, or expand the baselines to compare predictions.&lt;/p&gt;
 &lt;div class=&#34;amtg-gallery&#34;&gt;
   &lt;section data-dataset=&#34;AnyMoment-HACS&#34;&gt;&lt;h3&gt;AnyMoment-HACS&lt;/h3&gt;&lt;/section&gt;
   &lt;section data-dataset=&#34;AnyMoment-InternVid&#34;&gt;&lt;h3&gt;AnyMoment-InternVid&lt;/h3&gt;&lt;/section&gt;
@@ -446,32 +446,6 @@
   ],
   &#34;AnyMoment-InternVid&#34;: [
     {
-      &#34;query&#34;: &#34;The fishing rods are set up on the bank of the water.&#34;,
-      &#34;video&#34;: &#34;0fGNWaPOaCs.mp4&#34;,
-      &#34;duration&#34;: 67.5,
-      &#34;gt&#34;: [[10.5, 23.0], [31.0, 35.899], [61.0, 67.5]],
-      &#34;models&#34;: {
-        &#34;Time-R1-7B&#34;: {
-          &#34;pred&#34;: [[9.6, 20.0]],
-          &#34;reasoning&#34;: &#34;The event \&#34;The fishing rods are set up on the bank of the water.\&#34; occurs between 9.60 and 20.00 seconds in the video.&#34;
-        },
-        &#34;TimeLens-8B&#34;: {
-          &#34;pred&#34;: [[29.0, 34.0]]
-        },
-        &#34;TimeLens2-8B&#34;: {
-          &#34;pred&#34;: [[9.0, 34.0]]
-        },
-        &#34;MUSEG-7B&#34;: {
-          &#34;pred&#34;: [[10.2, 20.8], [29.3, 33.4], [56.0, 63.7]],
-          &#34;reasoning&#34;: &#34;The action happens in 10.20 - 20.80 seconds, 29.30 - 33.40 seconds, and 56.00 - 63.70 seconds.&#34;
-        },
-        &#34;EGO-8B (Ours)&#34;: {
-          &#34;pred&#34;: [[9.83, 14.73], [30.93, 35.73], [60.83, 66.83]],
-          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to The fishing rods are set up on the bank of the water. The corresponding segments are as follows. The fishing rods are set up on the grassy bank of the water. This occurs from 9.83 to 14.73 seconds. The fishing rods are set up on the sandy bank of the water. This occurs from 30.93 to 35.73 seconds. The fishing rods are set up on the bank of the water with reeds in the background. This occurs from 60.83 to 66.83 seconds.&#34;
-        }
-      }
-    },
-    {
       &#34;query&#34;: &#34;The man is taken down by his opponent.&#34;,
       &#34;video&#34;: &#34;DdBTnVm0KrY.mp4&#34;,
       &#34;duration&#34;: 28.5,
@@ -494,6 +468,32 @@
         &#34;EGO-8B (Ours)&#34;: {
           &#34;pred&#34;: [[5.83, 9.13], [11.73, 13.23], [15.13, 17.23], [25.83, 28.13]],
           &#34;reasoning&#34;: &#34;I need to localize the moments relevant to The man is taken down by his opponent. The corresponding segments are as follows. The man is taken down by his opponent after being lifted. This occurs from 5.83 to 9.13 seconds. The man is taken down by his opponent after a kick. This occurs from 11.73 to 13.23 seconds. The man is taken down by his opponent after a leg sweep. This occurs from 15.13 to 17.23 seconds. The man is taken down by his opponent after a takedown. This occurs from 25.83 to 28.13 seconds.&#34;
+        }
+      }
+    },
+    {
+      &#34;query&#34;: &#34;The fishing rods are set up on the bank of the water.&#34;,
+      &#34;video&#34;: &#34;0fGNWaPOaCs.mp4&#34;,
+      &#34;duration&#34;: 67.5,
+      &#34;gt&#34;: [[10.5, 23.0], [31.0, 35.899], [61.0, 67.5]],
+      &#34;models&#34;: {
+        &#34;Time-R1-7B&#34;: {
+          &#34;pred&#34;: [[9.6, 20.0]],
+          &#34;reasoning&#34;: &#34;The event \&#34;The fishing rods are set up on the bank of the water.\&#34; occurs between 9.60 and 20.00 seconds in the video.&#34;
+        },
+        &#34;TimeLens-8B&#34;: {
+          &#34;pred&#34;: [[29.0, 34.0]]
+        },
+        &#34;TimeLens2-8B&#34;: {
+          &#34;pred&#34;: [[9.0, 34.0]]
+        },
+        &#34;MUSEG-7B&#34;: {
+          &#34;pred&#34;: [[10.2, 20.8], [29.3, 33.4], [56.0, 63.7]],
+          &#34;reasoning&#34;: &#34;The action happens in 10.20 - 20.80 seconds, 29.30 - 33.40 seconds, and 56.00 - 63.70 seconds.&#34;
+        },
+        &#34;EGO-8B (Ours)&#34;: {
+          &#34;pred&#34;: [[9.83, 14.73], [30.93, 35.73], [60.83, 66.83]],
+          &#34;reasoning&#34;: &#34;I need to localize the moments relevant to The fishing rods are set up on the bank of the water. The corresponding segments are as follows. The fishing rods are set up on the grassy bank of the water. This occurs from 9.83 to 14.73 seconds. The fishing rods are set up on the sandy bank of the water. This occurs from 30.93 to 35.73 seconds. The fishing rods are set up on the bank of the water with reeds in the background. This occurs from 60.83 to 66.83 seconds.&#34;
         }
       }
     },
