@@ -246,6 +246,18 @@
 .amtg-baselines summary { font-size: .85rem; font-weight: 600; cursor: pointer; }
 &lt;/style&gt;
 &lt;hr&gt;
+&lt;h2 id=&#34;-video&#34;&gt;🎥 Video&lt;/h2&gt;
+&lt;div style=&#34;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;&#34;&gt;
+    &lt;iframe src=&#34;https://www.youtube.com/embed/icxgI8AISTo?si=FZIlgkVfuxx5IUXj&#34;
+            title=&#34;YouTube video player&#34;
+            frameborder=&#34;0&#34;
+            allow=&#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&#34;
+            referrerpolicy=&#34;strict-origin-when-cross-origin&#34;
+            allowfullscreen
+            style=&#34;position: absolute; top: 0; left: 0; width: 100%; height: 100%;&#34;&gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+&lt;hr&gt;
 &lt;h2 id=&#34;-motivation&#34;&gt;💡 Motivation&lt;/h2&gt;
 &lt;h3 id=&#34;how-many-times-does-the-event-occur&#34;&gt;How many times does the event occur?&lt;/h3&gt;
 &lt;div class=&#34;amtg-modules amtg-motivation&#34;&gt;
